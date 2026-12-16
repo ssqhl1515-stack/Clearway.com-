@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clearway</title>
+  <style>
+    :root {
+      --black: #111315;
+      --navy: #0f2942;
+      --navy-dark: #091a2b;
+      --olive: #4b5320;
+      --olive-dark: #363c16;
+      --olive-light: #eef2e6;
+      --bg: #f4f6f2;
+      --card: #ffffff;
+      --text: var(--black);
+      --muted: #4b5563;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 2px solid var(--olive);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--olive), var(--black));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    select, input, button, textarea {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-size: 0.95rem;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-color: var(--navy-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--black);
+    }
+
+    .btn-olive {
+      background: var(--olive);
+      color: #ffffff;
+      border-color: var(--olive);
+    }
+
+    .btn-olive:hover {
+      background: var(--olive-dark);
+    }
+
+    .btn-ghost {
+      background: var(--olive-light);
+      color: var(--black);
+      border-color: var(--olive);
+    }
+
+    .page {
+      display: none;
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .welcome-box {
+      max-width: 540px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .welcome-box h1 {
+      margin: 14px 0 8px;
+      color: var(--navy);
+    }
+
+    .welcome-box p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .welcome-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: start;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .plan-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-card.selected {
+      border-color: var(--olive);
+      background: var(--olive-light);
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .discounts-bar {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--olive-light);
+      border: 1px solid var(--olive);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hub-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .hub-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .right-rail {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-strip {
+      border: 1px solid var(--border);
+      background: var(--olive-light);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rail-strip-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .module-btn {
+      width: 100%;
+      text-align: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .module-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .thin-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+      width: 100%;
+    }
+
+    .rail-action-btn {
+      width: 100%;
+      text-align: start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .rail-action-btn.danger {
+      border-color: var(--black);
+      color: #ffffff;
+      background: var(--black);
+    }
+
+    .ai-output {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      min-height: 110px;
+      white-space: pre-line;
+    }
+
+    .subpanel {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--olive-light);
+      border: 1px solid var(--olive);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">CW</div>
+      <span id="brandName">Clearway</span>
+    </div>
+
+    <div class="top-controls">
+      <select id="langSelect" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="no">Norsk</option>
+        <option value="ru">Русский</option>
+      </select>
+
+      <button class="btn-ghost" id="navPage1" onclick="showPage('page1')">الترحيب</button>
+      <button class="btn-ghost" id="navPage2" onclick="showPage('page2')">الباقات</button>
+      <button class="btn-olive" id="navPage3" onclick="showPage('page3')">المحور الرئيسي (AI)</button>
+    </div>
+  </header>
+
+  <section id="page1" class="page active">
+    <div class="card welcome-box">
+      <div class="logo-mark" style="margin:0 auto;width:54px;height:54px;font-size:1.4rem;">CW</div>
+      <h1 id="welcomeTitle">مرحباً بك في Clearway</h1>
+      <p id="welcomeDesc">أدخل اسمك للبدء في تجربتك المنظمة والهادئة.</p>
+
+      <div class="welcome-form">
+        <label id="nameLabel" for="userNameInput">الاسم</label>
+        <input type="text" id="userNameInput" placeholder="اكتب اسمك هنا..." />
+        <button class="btn-primary" id="startBtn" onclick="saveNameAndGoPlans()">متابعة إلى الباقات</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page2" class="page">
+    <div class="card">
+      <h2 id="plansTitle">الباقات والمدد</h2>
+      <p id="plansSubtitle" style="color:var(--muted);margin-top:6px;">اختر الباقة والمدة المناسبة لك (مع تذكير بالتجديد قبل 5 أيام).</p>
+
+      <div class="discounts-bar">
+        <div>
+          <strong id="discountLabel">الخصومات حسب المدة:</strong>
+          <span id="discountDetails">3–6 أشهر: 10% | سنة: 15% | سنتان: 20%</span>
+        </div>
+        <select id="durationSelect" onchange="renderPlans()">
+          <option value="monthly">شهري (0%)</option>
+          <option value="3-6m">3–6 أشهر (-10%)</option>
+          <option value="1y">سنة (-15%)</option>
+          <option value="2y">سنتان (-20%)</option>
+        </select>
+      </div>
+
+      <div class="plans-grid" id="plansContainer"></div>
+
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn-primary" id="goHubBtn" onclick="showPage('page3')">الانتقال إلى المحور الرئيسي (AI)</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page3" class="page">
+    <div class="hub-layout">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 id="hubTitle">المحور الرئيسي — الصوت والذاكرة والتحكم الصوتي</h2>
+          <span id="activeUserBadge" style="font-size:0.9rem;color:var(--navy);font-weight:700;"></span>
+        </div>
+        <p id="hubDesc" style="color:var(--muted);margin:8px 0 14px;">
+          تحدث أو اكتب أمرك لتحديث الذاكرة أو تغيير الإعدادات أو إدارة يومك.
+        </p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" id="aiPromptInput" style="flex:1;min-width:220px;" placeholder="مثال: ذكرني بمراجعة الدروس أو فعّل الوضع الهادئ..." />
+          <button class="btn-primary" id="aiSendBtn" onclick="runMainAI()">إرسال</button>
+          <button class="btn-ghost" id="voiceSimBtn" onclick="simulateVoice()">🎤 صوت</button>
+        </div>
+
+        <div class="ai-output" id="aiOutput">جاهز للمساعدة في المحور الرئيسي...</div>
+
+        <div id="activeModulePanel" class="subpanel" style="display:none;"></div>
+      </div>
+
+      <aside class="right-rail" id="rightRail">
+        <div class="rail-strip">
+          <div class="rail-strip-title" id="strip1Title">التبسيط والبحث</div>
+          <button class="module-btn" id="modClearFair" onclick="openModule('clearfair')">الموضح (ClearFair)</button>
+          <button class="module-btn" id="modSmartFinder" onclick="openModule('smartfinder')">البحث الذكي (SmartFinder)</button>
+        </div>
+
+        <div class="rail-strip">
+          <div class="rail-strip-title" id="strip2Title">الأولويات والمواعيد</div>
+          <button class="module-btn" id="modRadar" onclick="openModule('radar')">الرادار</button>
+        </div>
+
+        <div class="rail-strip">
+          <div class="rail-strip-title" id="strip3Title">المهام والروتين والميزانية</div>
+          <button class="module-btn" id="modMoment" onclick="openModule('moment')">منظم اللحظة</button>
+        </div>
+
+        <div class="thin-divider"></div>
+
+        <button class="rail-action-btn" id="railPlansBtn" onclick="showPage('page2')">الباقات</button>
+        <button class="rail-action-btn" id="railSettingsBtn" onclick="toggleSettingsBox()">الإعدادات</button>
+        <button class="rail-action-btn danger" id="railAccountBtn" onclick="cycleAccountOrLogout()">Switch account or log out</button>
+
+        <div id="settingsBox" style="display:none;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-size:0.88rem;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="soundToggle" checked />
+            <span id="soundToggleText">أصوات الواجهة</span>
+          </label>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const state = {
+      lang: "ar",
+      userName: "سهيل",
+      plan: "Plus",
+      duration: "monthly",
+      accounts: [
+        { name: "سهيل", plan: "Plus" },
+        { name: "ضيف Clearway", plan: "Free (15h)" },
+        { name: "حساب Pro Max", plan: "Pro Max" }
+      ],
+      accountIndex: 0
+    };
+
+    const plansData = [
+      { id: "Free", name: "Free (15h)", monthly: 0 },
+      { id: "Plus", name: "Plus", monthly: 5.20 },
+      { id: "Pro", name: "Pro", monthly: 6.40 },
+      { id: "Pro Max", name: "Pro Max", monthly: 8.50 }
+    ];
+
+    const i18n = {
+      ar: {
+        dir: "rtl",
+        navPage1: "الترحيب",
+        navPage2: "الباقات",
+        navPage3: "المحور الرئيسي (AI)",
+        welcomeTitle: "مرحباً بك في Clearway",
+        welcomeDesc: "أدخل اسمك للبدء في تجربتك المنظمة والهادئة.",
+        nameLabel: "الاسم",
+        startBtn: "متابعة إلى الباقات",
+        plansTitle: "الباقات والمدد",
+        plansSubtitle: "اختر الباقة والمدة المناسبة لك (مع تذكير بالتجديد قبل 5 أيام).",
+        discountLabel: "الخصومات حسب المدة:",
+        discountDetails: "3–6 أشهر: 10% | سنة: 15% | سنتان: 20%",
+        goHubBtn: "الانتقال إلى المحور الرئيسي (AI)",
+        hubTitle: "المحور الرئيسي — الصوت والذاكرة والتحكم الصوتي",
+        hubDesc: "تحدث أو اكتب أمرك لتحديث الذاكرة أو تغيير الإعدادات أو إدارة يومك.",
+        aiSendBtn: "إرسال",
+        voiceSimBtn: "🎤 صوت",
+        strip1Title: "التبسيط والبحث",
+        modClearFair: "الموضح (ClearFair)",
+        modSmartFinder: "البحث الذكي (SmartFinder)",
+        strip2Title: "الأولويات والمواعيد",
+        modRadar: "الرادار",
+        strip3Title: "المهام والروتين والميزانية",
+        modMoment: "منظم اللحظة",
+        railPlansBtn: "الباقات",
+        railSettingsBtn: "الإعدادات",
+        railAccountBtn: "Switch account or log out",
+        soundToggleText: "أصوات الواجهة"
+      },
+      en: {
+        dir: "ltr",
+        navPage1: "Welcome",
+        navPage2: "Plans",
+        navPage3: "Main AI Hub",
+        welcomeTitle: "Welcome to Clearway",
+        welcomeDesc: "Enter your name to start your focused daily workspace.",
+        nameLabel: "Name",
+        startBtn: "Continue to Plans",
+        plansTitle: "Plans & Durations",
+        plansSubtitle: "Pick your plan and billing duration (5-day renewal reminder included).",
+        discountLabel: "Duration discounts:",
+        discountDetails: "3–6m: 10% | 1yr: 15% | 2yr: 20%",
+        goHubBtn: "Go to Main AI Hub",
+        hubTitle: "Main AI Hub — Voice, Memory & Voice Settings",
+        hubDesc: "Type or speak a command to update memory, adjust settings, or organize your day.",
+        aiSendBtn: "Send",
+        voiceSimBtn: "🎤 Voice",
+        strip1Title: "Simplify & Search",
+        modClearFair: "ClearFair",
+        modSmartFinder: "SmartFinder",
+        strip2Title: "Priorities & Schedule",
+        modRadar: "Radar",
+        strip3Title: "Tasks, Routine & Budget",
+        modMoment: "Moment Organizer",
+        railPlansBtn: "Plans",
+        railSettingsBtn: "Settings",
+        railAccountBtn: "Switch account or log out",
+        soundToggleText: "UI Sound Effects"
+      },
+      fr: {
+        dir: "ltr",
+        navPage1: "Accueil",
+        navPage2: "Offres",
+        navPage3: "Hub IA Principal",
+        welcomeTitle: "Bienvenue sur Clearway",
+        welcomeDesc: "Entrez votre nom pour démarrer votre espace clair et calme.",
+        nameLabel: "Nom",
+        startBtn: "Continuer vers les offres",
+        plansTitle: "Offres & Durées",
+        plansSubtitle: "Choisissez votre offre et votre durée (rappel de renouvellement 5 jours avant).",
+        discountLabel: "Remises par durée :",
+        discountDetails: "3–6m : 10% | 1 an : 15% | 2 ans : 20%",
+        goHubBtn: "Aller au Hub IA Principal",
+        hubTitle: "Hub IA Principal — Voix, Mémoire & Paramètres Vocaux",
+        hubDesc: "Saisissez ou dictez une commande pour gérer la mémoire, les réglages ou votre journée.",
+        aiSendBtn: "Envoyer",
+        voiceSimBtn: "🎤 Vocal",
+        strip1Title: "Simplifier & Chercher",
+        modClearFair: "ClearFair",
+        modSmartFinder: "SmartFinder",
+        strip2Title: "Priorités & Rendez-vous",
+        modRadar: "Radar",
+        strip3Title: "Tâches, Routine & Budget",
+        modMoment: "Organisateur de Moment",
+        railPlansBtn: "Offres",
+        railSettingsBtn: "Paramètres",
+        railAccountBtn: "Switch account or log out",
+        soundToggleText: "Sons de l'interface"
+      },
+      no: {
+        dir: "ltr",
+        navPage1: "Velkommen",
+        navPage2: "Planer",
+        navPage3: "Hoved-AI",
+        welcomeTitle: "Velkommen til Clearway",
+        welcomeDesc: "Skriv inn navnet ditt for å starte.",
+        nameLabel: "Navn",
+        startBtn: "Gå til planer",
+        plansTitle: "Planer og varighet",
+        plansSubtitle: "Velg plan og periode (påminnelse om fornyelse 5 dager før).",
+        discountLabel: "Varighetsrabatt:",
+        discountDetails: "3–6 mnd: 10% | 1 år: 15% | 2 år: 20%",
+        goHubBtn: "Gå til Hoved-AI",
+        hubTitle: "Hoved-AI — Stemme, Minne og Stemmeinnstillinger",
+        hubDesc: "Skriv eller snakk en kommando for å oppdatere minne eller innstillinger.",
+        aiSendBtn: "Send",
+        voiceSimBtn: "🎤 Stemme",
+        strip1Title: "Forenkle og søk",
+        modClearFair: "ClearFair",
+        modSmartFinder: "SmartFinder",
+        strip2Title: "Prioriteringer og tid",
+        modRadar: "Radar",
+        strip3Title: "Oppgaver, rutine og budsjett",
+        modMoment: "Moment-organisator",
+        railPlansBtn: "Planer",
+        railSettingsBtn: "Innstillinger",
+        railAccountBtn: "Switch account or log out",
+        soundToggleText: "Grensesnittlyder"
+      },
+      ru: {
+        dir: "ltr",
+        navPage1: "Приветствие",
+        navPage2: "Тарифы",
+        navPage3: "Главный ИИ-хаб",
+        welcomeTitle: "Добро пожаловать в Clearway",
+        welcomeDesc: "Введите ваше имя, чтобы начать работу.",
+        nameLabel: "Имя",
+        startBtn: "Перейти к тарифам",
+        plansTitle: "Тарифы и сроки",
+        plansSubtitle: "Выберите тариф и срок (напоминание о продлении за 5 дней).",
+        discountLabel: "Скидки за срок:",
+        discountDetails: "3–6 мес: 10% | 1 год: 15% | 2 года: 20%",
+        goHubBtn: "Перейти в Главный ИИ-хаб",
+        hubTitle: "Главный ИИ-хаб — Голос, Память и Настройки",
+        hubDesc: "Введите или продиктуйте команду для памяти, настроек или задач дня.",
+        aiSendBtn: "Отправить",
+        voiceSimBtn: "🎤 Голос",
+        strip1Title: "Упрощение и поиск",
+        modClearFair: "ClearFair",
+        modSmartFinder: "SmartFinder",
+        strip2Title: "Приоритеты и встречи",
+        modRadar: "Радар",
+        strip3Title: "Задачи, режим и бюджет",
+        modMoment: "Органайзер момента",
+        railPlansBtn: "Тарифы",
+        railSettingsBtn: "Настройки",
+        railAccountBtn: "Switch account or log out",
+        soundToggleText: "Звуки интерфейса"
+      }
+    };
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      const dict = i18n[lang] || i18n.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir;
+      Object.keys(dict).forEach((key) => {
+        if (key === "dir") return;
+        const el = document.getElementById(key);
+        if (el) el.textContent = dict[key];
+      });
+      renderPlans();
+      updateUserBadge();
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      if (pageId === "page2") renderPlans();
+      if (pageId === "page3") updateUserBadge();
+    }
+
+    function saveNameAndGoPlans() {
+      const val = document.getElementById("userNameInput").value.trim();
+      if (val) {
+        state.userName = val;
+        state.accounts[state.accountIndex].name = val;
+      }
+      showPage("page2");
+    }
+
+    function getDiscountMultiplier(duration) {
+      if (duration === "3-6m") return 0.9;
+      if (duration === "1y") return 0.85;
+      if (duration === "2y") return 0.8;
+      return 1;
+    }
+
+    function renderPlans() {
+      const duration = document.getElementById("durationSelect").value;
+      state.duration = duration;
+      const mult = getDiscountMultiplier(duration);
+      const container = document.getElementById("plansContainer");
+      container.innerHTML = "";
+
+      plansData.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "plan-card" + (state.plan === p.id ? " selected" : "");
+        const priceText = p.monthly === 0 ? "$0" : `$${(p.monthly * mult).toFixed(2)}`;
+        div.innerHTML = `
+          <div>
+            <h3>${p.name}</h3>
+            <div class="price">${priceText}</div>
+          </div>
+          <button class="btn-olive" onclick="selectPlan('${p.id}')">${state.plan === p.id ? "✓" : "Select"}</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function selectPlan(planId) {
+      state.plan = planId;
+      state.accounts[state.accountIndex].plan = planId;
+      renderPlans();
+      updateUserBadge();
+    }
+
+    function updateUserBadge() {
+      const badge = document.getElementById("activeUserBadge");
+      if (badge) {
+        badge.textContent = `${state.userName} • ${state.plan}`;
+      }
+    }
+
+    function runMainAI() {
+      const input = document.getElementById("aiPromptInput");
+      const out = document.getElementById("aiOutput");
+      const text = input.value.trim();
+      if (!text) return;
+      out.textContent = `[${state.userName} | ${state.plan}]\n"${text}"\n→ تم تسجيل الأمر وتحديث الذاكرة والإعدادات الصوتية.`;
+      input.value = "";
+    }
+
+    function simulateVoice() {
+      document.getElementById("aiOutput").textContent = `🎤 [${state.userName}] الاستماع الصوتي جاهز — تحدث بأمرك الآن.`;
+    }
+
+    function openModule(modKey) {
+      document.querySelectorAll(".module-btn").forEach((b) => b.classList.remove("active"));
+      const map = {
+        clearfair: ["modClearFair", "الموضح (ClearFair)", "تبسيط المعلومات المعقدة إلى نقاط واضحة ومباشرة."],
+        smartfinder: ["modSmartFinder", "البحث الذكي (SmartFinder)", "وصول سريع ومباشر للمعلومة دون تشتيت."],
+        radar: ["modRadar", "الرادار", "متابعة الأولويات والمواعيد المهمة أولاً بأول."],
+        moment: ["modMoment", "منظم اللحظة", "ترتيب المهام والروتين اليومي والميزانية بوضوح."]
+      };
+      const item = map[modKey];
+      if (!item) return;
+      document.getElementById(item[0]).classList.add("active");
+      const panel = document.getElementById("activeModulePanel");
+      panel.style.display = "block";
+      panel.innerHTML = `<h3>${item[1]}</h3><p style="margin-top:6px;">${item[2]}</p>`;
+    }
+
+    function toggleSettingsBox() {
+      const box = document.getElementById("settingsBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function cycleAccountOrLogout() {
+      state.accountIndex = (state.accountIndex + 1) % state.accounts.length;
+      const acc = state.accounts[state.accountIndex];
+      state.userName = acc.name;
+      state.plan = acc.plan;
+      updateUserBadge();
+      renderPlans();
+      document.getElementById("aiOutput").textContent = `تم تبديل الحساب والاشتراك إلى: ${acc.name} (${acc.plan})`;
+    }
+
+    applyLanguage("ar");
+    renderPlans();
+  </script>
+</body>
+</html>
